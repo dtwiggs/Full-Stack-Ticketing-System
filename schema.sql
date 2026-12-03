@@ -14,7 +14,7 @@ CREATE TABLE users (
     first_name VARCHAR(30) NOT NULL,
     last_name VARCHAR(30) NOT NULL,
     email VARCHAR(200) UNIQUE NOT NULL,
-    password_hash VARCHAR(200) NOT NULL,
+    password VARCHAR(200) NOT NULL,
     phone VARCHAR(10) NOT NULL,
     role VARCHAR(8) NOT NULL DEFAULT 'customer',
     created_timestamp TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
