@@ -75,18 +75,6 @@ GROUP BY
     e.title;
 -- Query 5 Calculate total revenue for each event.
 SELECT
-    e.title,
-    tt.type_name,
-    tt.price,
-    tt.total_quantity,
-    tt.available_quantity,
-    tt.total_quantity - tt.available_quantity AS tickets_sold
-FROM events e
-JOIN ticket_types tt
-    ON e.event_id = tt.event_id
-WHERE e.event_id = 1;
--- Query 6 Identify the customers who have purchased the most tickets.
-SELECT
     e.event_id,
     e.title,
     COALESCE(
@@ -112,7 +100,7 @@ GROUP BY
     e.event_id,
     e.title
 ORDER BY total_revenue DESC;
--- Query 7 Find events whose sales exceed a specified threshold.
+-- Query 6 Identify the customers who have purchased the most tickets.
 SELECT
     u.user_id,
     u.first_name,
@@ -131,7 +119,7 @@ GROUP BY
     u.last_name
 ORDER BY total_tickets_purchased DESC
 LIMIT 5;
--- Query 8 Calculate monthly ticket revenue.
+-- Query 7 Find events whose sales exceed a specified threshold.
 SELECT
     e.event_id,
     e.title,
@@ -149,3 +137,20 @@ GROUP BY
     e.title
 HAVING SUM(oi.quantity) > 15
 ORDER BY total_tickets_sold DESC;
+-- Query 8 Calculate monthly ticket revenue.
+SELECT
+    TO_CHAR(
+        DATE_TRUNC('month', p.payment_date AT TIME ZONE 'America/Los_Angeles'),
+        'YYYY-MM'
+    ) AS revenue_month,
+    COUNT(p.payment_id) AS total_payments,
+    SUM(p.amount) AS monthly_revenue
+FROM payments p
+JOIN orders o
+    ON p.order_id = o.order_id
+WHERE p.status = 'completed'
+    AND o.status = 'completed'
+GROUP BY
+    DATE_TRUNC('month', p.payment_date AT TIME ZONE 'America/Los_Angeles')
+ORDER BY
+    DATE_TRUNC('month', p.payment_date AT TIME ZONE 'America/Los_Angeles');
