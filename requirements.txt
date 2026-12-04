@@ -4,3 +4,6 @@ psycopg2-binary
 pymongo
 redis
 python-dotenv
+requests
+matplotlib
+pandas
