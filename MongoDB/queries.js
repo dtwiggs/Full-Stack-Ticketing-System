@@ -3,7 +3,10 @@
 // Full-Stack Ticketing System
 // ==========================================
 
-db.event_content.find(
+
+db = db.getSiblingDB("ticketing_db");
+
+printjson(db.event_content.find(
     {
         tags: "Live Entertainment"
     },
@@ -13,11 +16,11 @@ db.event_content.find(
         title: 1,
         tags: 1
     }
-);
+).toArray());
 
 
 
-db.event_content.find(
+printjson(db.event_content.find(
     {
         "speakers.name": "Alex Morgan"
     },
@@ -27,11 +30,11 @@ db.event_content.find(
         title: 1,
         speakers: 1
     }
-);
+).toArray());
 
 
 
-db.event_content.find(
+printjson(db.event_content.find(
     {
         "reviews.rating": { $gte: 4 }
     },
@@ -41,11 +44,11 @@ db.event_content.find(
         title: 1,
         reviews: 1
     }
-);
+).toArray());
 
 
 
-db.event_content.find(
+printjson(db.event_content.find(
     {
         speakers: {
             $elemMatch: {
@@ -60,11 +63,11 @@ db.event_content.find(
         title: 1,
         speakers: 1
     }
-);
+).toArray());
 
 
 
-db.event_content.find(
+printjson(db.event_content.find(
     {
         genres: "Alternative"
     },
@@ -75,11 +78,11 @@ db.event_content.find(
         performers: 1,
         genres: 1
     }
-);
+).toArray());
 
 
 
-db.event_content.find(
+printjson(db.event_content.find(
     {
         $or: [
             { familyFriendly: true },
@@ -93,11 +96,11 @@ db.event_content.find(
         familyFriendly: 1,
         ageRestriction: 1
     }
-);
+).toArray());
 
 
 
-db.event_content.find(
+printjson(db.event_content.find(
     {
         $and: [
             { tags: "Technology" },
@@ -110,11 +113,11 @@ db.event_content.find(
         title: 1,
         tags: 1
     }
-);
+).toArray());
 
 
 
-db.event_content.find(
+printjson(db.event_content.find(
     {
         reviews: {
             $elemMatch: {
@@ -132,4 +135,4 @@ db.event_content.find(
         title: 1,
         reviews: 1
     }
-);
+).toArray());

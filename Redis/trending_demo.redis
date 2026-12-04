@@ -1,0 +1,29 @@
+DEL ticketing:trending
+
+ZADD ticketing:trending 987 event:1
+ZADD ticketing:trending 615 event:2
+ZADD ticketing:trending 821 event:3
+ZADD ticketing:trending 420 event:4
+ZADD ticketing:trending 740 event:5
+ZADD ticketing:trending 185 event:6
+ZADD ticketing:trending 530 event:7
+ZADD ticketing:trending 310 event:8
+ZADD ticketing:trending 275 event:9
+ZADD ticketing:trending 680 event:10
+
+ZREVRANGE ticketing:trending 0 9 WITHSCORES
+
+ZINCRBY ticketing:trending 1 event:1
+ZINCRBY ticketing:trending 1 event:3
+
+ZREVRANGE ticketing:trending 0 9 WITHSCORES
+
+ZSCORE ticketing:trending event:1
+
+ZREVRANK ticketing:trending event:1
+
+ZCARD ticketing:trending
+
+ZRANGEBYSCORE ticketing:trending 500 +inf WITHSCORES
+
+ZREVRANGE ticketing:trending 0 2 WITHSCORES

@@ -1,0 +1,13 @@
+DEL ticketing:event:1
+
+GET ticketing:event:1
+
+SETEX ticketing:event:1 300 '{"eventId":1,"title":"Olivia Rodrigo Unraveled Tour","category":"Concert","venue":"Pacific Arena","city":"Los Angeles","description":"A live concert featuring Olivia Rodrigo.","performers":["Olivia Rodrigo"]}'
+
+GET ticketing:event:1
+
+TTL ticketing:event:1
+
+EXISTS ticketing:event:1
+
+TYPE ticketing:event:1
